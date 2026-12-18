@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="Delta GPT brings useful AI tools together in one place.">
+  <title>Delta GPT — Your AI Universe</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-page="home">
+        <span class="brand-mark">Δ</span><span><b>DELTA GPT</b><small>Your AI universe</small></span>
+      </a>
+      <button class="new-chat" id="newChat">＋ New chat</button>
+      <p class="nav-label">WORKSPACE</p>
+      <nav>
+        <button class="nav-item active" data-page="home">⌂ <span>Home</span></button>
+        <button class="nav-item" data-page="chat">✧ <span>AI Chat</span></button>
+        <button class="nav-item" data-page="tools">▦ <span>All tools</span></button>
+        <button class="nav-item" data-page="history">◷ <span>History</span></button>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span> Starter version · Demo mode</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-brand" data-page="home"><span class="brand-mark small">Δ</span><b>DELTA GPT</b></button>
+        <span class="top-spacer"></span>
+        <button class="icon-button" id="installBtn" hidden>＋ Install app</button>
+        <button class="avatar" data-page="profile" aria-label="Profile">U</button>
+      </header>
+
+      <section id="homePage" class="page active">
+        <div class="hero">
+          <div class="eyebrow">✦ YOUR AI WORKSPACE</div>
+          <h1>One place for<br><span>every possibility.</span></h1>
+          <p>What would you like to create today?</p>
+          <form class="prompt-box" id="homePrompt">
+            <span class="sparkle">✧</span>
+            <input id="homeInput" placeholder="Ask Delta anything..." autocomplete="off">
+            <button type="submit" aria-label="Send prompt">➤</button>
+          </form>
+          <small class="demo-note">Demo mode: connect an AI provider to get live AI answers.</small>
+        </div>
+        <div class="section-heading"><div><h2>Explore AI tools</h2><p>Choose a tool to get started</p></div><button class="text-button" data-page="tools">View all →</button></div>
+        <div class="tool-grid" id="homeTools"></div>
+        <div class="promo"><div class="promo-icon">✦</div><div><b>Delta is just getting started</b><p>More AI capabilities are coming soon.</p></div><span class="coming">COMING SOON</span></div>
+      </section>
+
+      <section id="chatPage" class="page">
+        <div class="page-heading"><div class="eyebrow">YOUR AI ASSISTANT</div><h1>AI Chat</h1><p>Ask questions, brainstorm ideas and explore.</p></div>
+        <div class="chat-panel">
+          <div class="chat-messages" id="chatMessages"><div class="welcome-message"><span class="big-sparkle">✧</span><h2>What can I help with?</h2><p>This starter build is in demo mode. Your messages can be saved locally, but live AI replies are not connected yet.</p></div></div>
+          <form class="prompt-box chat-prompt" id="chatForm"><input id="chatInput" placeholder="Message Delta GPT..." autocomplete="off"><button type="submit">➤</button></form>
+        </div>
+      </section>
+
+      <section id="toolsPage" class="page">
+        <div class="page-heading"><div class="eyebrow">DISCOVER</div><h1>All AI tools</h1><p>Your creative toolkit, organized in one place.</p></div>
+        <div class="tool-grid all-tools" id="allTools"></div>
+      </section>
+
+      <section id="toolPage" class="page">
+        <button class="back-button" data-page="tools">← Back to tools</button>
+        <div class="page-heading"><div class="eyebrow">DELTA GPT TOOL</div><h1 id="toolTitle">AI Tool</h1><p id="toolDescription"></p></div>
+        <div class="tool-workspace">
+          <div class="tool-icon-large" id="toolIcon">✧</div>
+          <h2 id="toolPromptTitle">What would you like to make?</h2>
+          <p id="toolStatus">This tool is currently a preview. Live AI integration will be added in a later step.</p>
+          <textarea id="toolInput" rows="4" placeholder="Describe what you need..."></textarea>
+          <button class="primary-button" id="toolTry">Prepare prompt <span>→</span></button>
+          <div id="toolFeedback" class="feedback" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="historyPage" class="page">
+        <div class="page-heading"><div class="eyebrow">YOUR WORKSPACE</div><h1>History</h1><p>Your locally saved demo conversations.</p></div>
+        <div id="historyList" class="history-list"></div>
+        <button class="secondary-button" id="clearHistory">Clear history</button>
+      </section>
+
+      <section id="profilePage" class="page">
+        <div class="page-heading"><div class="eyebrow">ACCOUNT</div><h1>Profile & settings</h1><p>Manage your Delta GPT experience.</p></div>
+        <div class="settings-card"><div class="avatar large">U</div><div><b>Guest user</b><p>Using Delta GPT on this device</p></div></div>
+        <div class="settings-card"><div><b>App status</b><p>Starter version · Demo mode</p></div><span class="pill">ACTIVE</span></div>
+        <div class="settings-card"><div><b>Privacy</b><p>Demo history is stored in this browser only.</p></div></div>
+      </section>
+
+      <footer>DELTA GPT <span>•</span> One app. Infinite possibilities.</footer>
+    </main>
+  </div>
+  <nav class="mobile-nav">
+    <button class="active" data-page="home">⌂<small>Home</small></button>
+    <button data-page="chat">✧<small>Chat</small></button>
+    <button data-page="tools">▦<small>Tools</small></button>
+    <button data-page="history">◷<small>History</small></button>
+  </nav>
+  <script src="app.js"></script>
+</body>
+</html>

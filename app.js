@@ -40,6 +40,7 @@ function addMessage(role,text){
   const welcome=box.querySelector(".welcome-message"); if(welcome) welcome.remove();
   const el=document.createElement("div"); el.className="message "+role; el.textContent=text; box.append(el);
   box.scrollTop=box.scrollHeight; saveHistory(role,text);
+}
 async function submitChat(text) {
   const message = text.trim();
   if (!message) return;

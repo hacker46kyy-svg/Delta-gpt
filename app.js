@@ -76,7 +76,7 @@ async function submitChat(text) {
   } catch (error) {
     reply.textContent = "Error: " + error.message;
   }
-
+}
 $("homePrompt").addEventListener("submit",e=>{e.preventDefault();const v=$("homeInput").value; if(v.trim()){go("chat");submitChat(v);$("homeInput").value="";}});
 $("chatForm").addEventListener("submit",e=>{e.preventDefault();const v=$("chatInput").value;submitChat(v);$("chatInput").value="";});
 $("newChat").addEventListener("click",()=>{$("chatMessages").innerHTML='<div class="welcome-message"><span class="big-sparkle">✧</span><h2>What can I help with?</h2><p>Demo mode: live AI replies are not connected yet.</p></div>';go("chat");});

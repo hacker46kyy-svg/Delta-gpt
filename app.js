@@ -40,12 +40,45 @@ function addMessage(role,text){
   const welcome=box.querySelector(".welcome-message"); if(welcome) welcome.remove();
   const el=document.createElement("div"); el.className="message "+role; el.textContent=text; box.append(el);
   box.scrollTop=box.scrollHeight; saveHistory(role,text);
+
+async function submitChat(text) {
+  const message = text.trim();
+  if (!message) return;
+
+  addMessage("user", message);
+
+  const box = $("chatMessages");
+  const reply = document.createElement("div");
+  reply.className = "message assistant";
+  reply.textContent = "Thinking...";
+  box.append(reply);
+
+  try {
+    const response = await fetch(
+      "https://black-voice-19f7.hacker46kyy.workers.dev",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ message })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "AI request failed");
+    }
+
+    reply.textContent = data.answer;
+    saveHistory("assistant", data.answer);
+
+  } catch (error) {
+    reply.textContent = "Error: " + error.message;
+  }
 }
-function submitChat(text){
-  if(!text.trim()) return;
-  addMessage("user",text.trim());
-  addMessage("assistant","Demo mode: Delta GPT has saved your message on this device. Connect an AI provider through a secure backend to receive live AI responses.");
-}
+
 $("homePrompt").addEventListener("submit",e=>{e.preventDefault();const v=$("homeInput").value; if(v.trim()){go("chat");submitChat(v);$("homeInput").value="";}});
 $("chatForm").addEventListener("submit",e=>{e.preventDefault();const v=$("chatInput").value;submitChat(v);$("chatInput").value="";});
 $("newChat").addEventListener("click",()=>{$("chatMessages").innerHTML='<div class="welcome-message"><span class="big-sparkle">✧</span><h2>What can I help with?</h2><p>Demo mode: live AI replies are not connected yet.</p></div>';go("chat");});

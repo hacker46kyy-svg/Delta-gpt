@@ -76,7 +76,6 @@ async function submitChat(text) {
   } catch (error) {
     reply.textContent = "Error: " + error.message;
   }
-}
 
 $("homePrompt").addEventListener("submit",e=>{e.preventDefault();const v=$("homeInput").value; if(v.trim()){go("chat");submitChat(v);$("homeInput").value="";}});
 $("chatForm").addEventListener("submit",e=>{e.preventDefault();const v=$("chatInput").value;submitChat(v);$("chatInput").value="";});

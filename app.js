@@ -81,7 +81,70 @@ async function submitChat(text) {
 $("homePrompt").addEventListener("submit",e=>{e.preventDefault();const v=$("homeInput").value; if(v.trim()){go("chat");submitChat(v);$("homeInput").value="";}});
 $("chatForm").addEventListener("submit",e=>{e.preventDefault();const v=$("chatInput").value;submitChat(v);$("chatInput").value="";});
 $("newChat").addEventListener("click",()=>{$("chatMessages").innerHTML='<div class="welcome-message"><span class="big-sparkle">✧</span><h2>What can I help with?</h2><p>Demo mode: live AI replies are not connected yet.</p></div>';go("chat");});
-$("toolTry").addEventListener("click",()=>{const v=$("toolInput").value.trim();$("toolFeedback").textContent=v?"Your prompt is ready. Live "+currentTool.name+" generation is not connected in this starter version.":"Please enter a prompt first.";if(v)saveHistory("prompt",currentTool.name+": "+v);});
+
+$("toolTry").addEventListener("click", async () => {
+  const v = $("toolInput").value.trim();
+  const feedback = $("toolFeedback");
+  const result = $("imageResult");
+
+  if (!v) {
+    feedback.textContent = "Please enter a prompt first.";
+    return;
+  }
+
+  if (/image/i.test(currentTool.name)) {
+    feedback.textContent = "Generating your image...";
+    result.replaceChildren();
+
+    try {
+      const response = await fetch(
+        "https://black-voice-19f7.hacker46kyy.workers.dev",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "generate-image",
+            prompt: v
+          })
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Image generation failed.");
+      }
+
+      const img = document.createElement("img");
+      img.src = `data:${data.mimeType};base64,${data.image}`;
+      img.alt = "Generated image";
+      img.style.width = "100%";
+      img.style.borderRadius = "14px";
+
+      const download = document.createElement("a");
+      download.href = img.src;
+      download.download = "delta-gpt-image.png";
+      download.textContent = "Download Image";
+      download.style.display = "block";
+      download.style.marginTop = "12px";
+
+      result.append(img, download);
+      feedback.textContent = "Your image is ready!";
+      saveHistory("image", currentTool.name + ": " + v);
+
+    } catch (error) {
+      feedback.textContent = error.message;
+    }
+
+  } else {
+    feedback.textContent =
+      "Your prompt is ready. Live " +
+      currentTool.name +
+      " generation is not connected yet.";
+    saveHistory("prompt", currentTool.name + ": " + v);
+  }
+});
+
 function renderHistory(){
   const list=$("historyList"),items=JSON.parse(localStorage.getItem("deltaHistory")||"[]");list.innerHTML="";
   if(!items.length){list.textContent="No saved activity yet.";return;}
